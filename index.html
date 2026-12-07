@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Santa Hats ($SANTA): it's Christmas, everyone wears Santa hats</title>
+  <meta name="description" content="$SANTA is a Solana charity coin. It's Christmas, so everyone wears Santa hats. Creator rewards go to Toys for Tots. Make your own Santa hat PFP.">
+  <meta name="theme-color" content="#0a1530">
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+  <link rel="apple-touch-icon" href="assets/logo.jpg">
+  <meta property="og:title" content="Santa Hats ($SANTA)">
+  <meta property="og:description" content="It's Christmas. Everyone wears Santa hats. A Solana charity coin for Toys for Tots.">
+  <meta property="og:image" content="assets/town-square.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze:wght@600;800;900&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Low-poly santa hat, reused everywhere -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hat" viewBox="0 0 120 100">
+    <polygon points="10,70 30,42 58,66" fill="#9c1d1a"/>
+    <polygon points="30,42 48,20 58,66" fill="#e23b33"/>
+    <polygon points="48,20 94,24 58,66" fill="#c42b25"/>
+    <polygon points="58,66 94,24 100,70" fill="#a11f1c"/>
+    <polygon points="48,20 70,8 94,24" fill="#f25a4d"/>
+    <polygon points="4,72 58,63 54,94" fill="#fffaf0"/>
+    <polygon points="4,72 54,94 8,92" fill="#e3dccf"/>
+    <polygon points="58,63 108,70 54,94" fill="#f1ebdf"/>
+    <polygon points="108,70 104,92 54,94" fill="#cfc6b6"/>
+    <polygon points="102,26 113,26 107.5,35.5" fill="#fffaf0"/>
+    <polygon points="102,26 107.5,35.5 96.5,35.5" fill="#e3dccf"/>
+    <polygon points="102,26 96.5,35.5 91,26" fill="#cfc6b6"/>
+    <polygon points="102,26 91,26 96.5,16.5" fill="#f1ebdf"/>
+    <polygon points="102,26 96.5,16.5 107.5,16.5" fill="#ffffff"/>
+    <polygon points="102,26 107.5,16.5 113,26" fill="#ece5d8"/>
+  </symbol>
+</svg>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Santa Hats home">
+    <img src="assets/logo.jpg" alt="" width="40" height="40">
+    <span>Santa Hats</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#lore">Lore</a>
+    <a href="#charity">Toys for Tots</a>
+    <a href="#hat-stall">PFP Maker</a>
+    <a href="#buy">How to buy</a>
+  </nav>
+  <a class="btn btn-red btn-sm" href="https://pump.fun/coin/EPrpCi38iLYSp85LwcTdjRNs9TgjrfmzTyoGAAnDpump" target="_blank" rel="noopener">Buy $SANTA</a>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="tag"><span class="dot"></span>Solana charity coin &middot; $SANTA</p>
+      <h1 class="title">
+        <span class="title-line">Santa</span>
+        <span class="title-line title-hats">Hats
+          <svg class="title-hat" aria-hidden="true"><use href="#hat"/></svg>
+        </span>
+      </h1>
+      <p class="lede">It's Christmas.<br><strong>Everyone wears Santa hats.</strong></p>
+
+      <div class="ca" role="group" aria-label="Contract address">
+        <span class="ca-label">CA</span>
+        <code class="ca-value" id="ca">EPrpCi38iLYSp85LwcTdjRNs9TgjrfmzTyoGAAnDpump</code>
+        <button class="ca-copy" type="button" data-copy="EPrpCi38iLYSp85LwcTdjRNs9TgjrfmzTyoGAAnDpump">Copy</button>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-red" href="https://pump.fun/coin/EPrpCi38iLYSp85LwcTdjRNs9TgjrfmzTyoGAAnDpump" target="_blank" rel="noopener">Buy on pump.fun</a>
+        <a class="btn btn-snow" href="#hat-stall">Hat my PFP</a>
+        <a class="btn btn-ghost" href="https://dexscreener.com/solana/EPrpCi38iLYSp85LwcTdjRNs9TgjrfmzTyoGAAnDpump" target="_blank" rel="noopener">Chart</a>
+      </div>
+    </div>
+
+    <figure class="frame hero-frame">
+      <div class="frame-in scene" id="scene">
+        <img src="assets/town-square.webp" alt="A snowy low-poly castle square at night, every adventurer wearing a Santa hat" width="1280" height="427">
+        <div class="scene-hats" id="sceneHats" aria-hidden="true"></div>
+        <button class="scene-hint" type="button" id="dropHats">Click the square to drop hats</button>
+      </div>
+      <figcaption class="hat-count"><span id="hatCount">0</span> hats dropped in the square</figcaption>
+    </figure>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>It's Christmas</span><svg><use href="#hat"/></svg>
+      <span>Everyone wears Santa hats</span><svg><use href="#hat"/></svg>
+      <span>$SANTA</span><svg><use href="#hat"/></svg>
+      <span>Toys for Tots</span><svg><use href="#hat"/></svg>
+      <span>It's Christmas</span><svg><use href="#hat"/></svg>
+      <span>Everyone wears Santa hats</span><svg><use href="#hat"/></svg>
+      <span>$SANTA</span><svg><use href="#hat"/></svg>
+      <span>Toys for Tots</span><svg><use href="#hat"/></svg>
+    </div>
+  </div>
+
+  <!-- LORE -->
+  <section class="section lore" id="lore">
+    <div class="lore-grid">
+      <div class="lore-text">
+        <p class="kicker">The lore</p>
+        <h2>Nobody remembers putting one on.</h2>
+        <p>Snow came early to the old castle square. The fountain froze into glass, the merchants strung lanterns across their stalls, and when the bells rang midnight, every head in town was wearing a red hat with a white pompom.</p>
+        <p>The knight has one. The wizard wears his over his wizard hat. The bard refuses to take his off between songs. The merchant selling gold out of a crate somehow has two.</p>
+        <p>No one asks where they came from. There's no reason to.</p>
+        <p class="lore-punch">It's Christmas. Everyone wears Santa hats.</p>
+      </div>
+
+      <aside class="frame quest">
+        <div class="frame-in quest-in">
+          <p class="quest-head"><svg aria-hidden="true"><use href="#hat"/></svg> Quest: A Hat for Every Head</p>
+          <ul class="quest-list" id="quest">
+            <li><button type="button" aria-pressed="false"><span class="box"></span>Put on a Santa hat</button></li>
+            <li><button type="button" aria-pressed="false"><span class="box"></span>Hold some $SANTA</button></li>
+            <li><button type="button" aria-pressed="false"><span class="box"></span>Change your PFP at the Hat Stall</button></li>
+            <li><button type="button" aria-pressed="false"><span class="box"></span>Help a kid get a toy this Christmas</button></li>
+          </ul>
+          <p class="quest-reward" id="questReward">Reward: a warm feeling, and a very good hat.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CHARITY -->
+  <section class="section charity" id="charity">
+    <div class="charity-head">
+      <p class="kicker">Why $SANTA exists</p>
+      <h2>The hats are for us.<br><span class="red">The toys are for them.</span></h2>
+      <p class="charity-intro">$SANTA is a charity coin. The creator rewards this token earns go to <strong>Toys for Tots</strong>, the program that collects new toys and gives them to kids who might otherwise wake up with nothing under the tree.</p>
+    </div>
+
+    <ol class="flow">
+      <li class="flow-step">
+        <span class="flow-num">1</span>
+        <h3>You trade $SANTA</h3>
+        <p>Every trade on pump.fun earns the coin's creator a small reward.</p>
+      </li>
+      <li class="flow-step">
+        <span class="flow-num">2</span>
+        <h3>Rewards go to Toys for Tots</h3>
+        <p>Those creator rewards don't stay in a wallet. They're donated.</p>
+      </li>
+      <li class="flow-step">
+        <span class="flow-num">3</span>
+        <h3>A kid opens a present</h3>
+        <p>Toys for Tots turns donations into toys and gets them to families in need.</p>
+      </li>
+    </ol>
+
+    <p class="charity-note">Want to give directly too? You can donate at <a href="https://www.toysfortots.org" target="_blank" rel="noopener">toysfortots.org</a>. $SANTA is an independent community token and is not affiliated with or endorsed by Toys for Tots.</p>
+  </section>
+
+  <!-- PFP GENERATOR -->
+  <section class="section stall" id="hat-stall">
+    <div class="awning" aria-hidden="true"></div>
+    <div class="stall-board">
+      <div class="stall-head">
+        <p class="kicker">The Hat Stall</p>
+        <h2>Get your hat.</h2>
+        <p>Drop in any picture: your face, your dog, your PFP. We'll put a Santa hat on it and leave everything else alone.</p>
+      </div>
+
+      <div class="stall-body">
+        <div class="drop" id="drop">
+          <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <div class="drop-empty" id="dropEmpty">
+            <svg class="drop-hat" aria-hidden="true"><use href="#hat"/></svg>
+            <p class="drop-title">Drop an image here</p>
+            <p class="drop-sub">or <button type="button" class="link" id="pick">choose a file</button> &middot; PNG, JPG or WEBP</p>
+          </div>
+          <img id="preview" class="drop-preview" alt="Your uploaded image" hidden>
+        </div>
+
+        <div class="result" id="result">
+          <div class="result-empty" id="resultEmpty">
+            <p>Your hatted PFP shows up here.</p>
+          </div>
+          <div class="compare" id="compare" hidden>
+            <img id="afterImg" alt="Your image with a Santa hat">
+            <div class="compare-before" id="beforeWrap"><img id="beforeImg" alt="Your original image"></div>
+            <input type="range" id="compareRange" min="0" max="100" value="0" aria-label="Compare before and after">
+            <span class="compare-tag before">Before</span><span class="compare-tag after">After</span>
+          </div>
+          <div class="working" id="working" hidden>
+            <svg class="working-hat" aria-hidden="true"><use href="#hat"/></svg>
+            <p id="workingText">Knitting your hat...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stall-actions">
+        <button class="btn btn-red" type="button" id="generate" disabled>Put a hat on it</button>
+        <a class="btn btn-snow" id="download" hidden download="santa-hat-pfp.jpg" href="#">Download PFP</a>
+        <button class="btn btn-ghost" type="button" id="reset" hidden>Start over</button>
+      </div>
+      <p class="stall-msg" id="msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- HOW TO BUY -->
+  <section class="section buy" id="buy">
+    <p class="kicker">How to buy</p>
+    <h2>Four steps to a hat.</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-n">01</span>
+        <h3>Get a wallet</h3>
+        <p>Install Phantom or Solflare on your phone or browser.</p>
+      </li>
+      <li>
+        <span class="step-n">02</span>
+        <h3>Load some SOL</h3>
+        <p>Buy SOL on an exchange or in-wallet and send it to your wallet.</p>
+      </li>
+      <li>
+        <span class="step-n">03</span>
+        <h3>Open pump.fun</h3>
+        <p>Connect your wallet and paste the $SANTA contract address.</p>
+      </li>
+      <li>
+        <span class="step-n">04</span>
+        <h3>Swap for $SANTA</h3>
+        <p>Pick an amount, confirm, and put your hat on.</p>
+      </li>
+    </ol>
+    <div class="ca ca-wide" role="group" aria-label="Contract address">
+      <span class="ca-label">CA</span>
+      <code class="ca-value">EPrpCi38iLYSp85LwcTdjRNs9TgjrfmzTyoGAAnDpump</code>
+      <button class="ca-copy" type="button" data-copy="EPrpCi38iLYSp85LwcTdjRNs9TgjrfmzTyoGAAnDpump">Copy</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <img src="assets/logo.jpg" alt="" width="56" height="56">
+    <div>
+      <p class="footer-name">Santa Hats <span>$SANTA</span></p>
+      <p class="footer-tag">It's Christmas. Everyone wears Santa hats.</p>
+    </div>
+  </div>
+  <p class="footer-legal">$SANTA is a memecoin with no intrinsic value or expectation of financial return. Nothing here is financial advice. Creator rewards are donated to Toys for Tots; $SANTA is not affiliated with or endorsed by Toys for Tots or the Marine Toys for Tots Foundation.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
